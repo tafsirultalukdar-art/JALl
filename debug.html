@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug - Registration Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test-form { background: #f5f5f5; padding: 20px; margin: 10px 0; }
+        button { padding: 10px 20px; margin: 5px; }
+        #log { background: #000; color: #0f0; padding: 10px; height: 300px; overflow-y: scroll; }
+    </style>
+</head>
+<body>
+    <h1>Registration Debug Test</h1>
+    
+    <div class="test-form">
+        <h3>Test Registration</h3>
+        <input type="text" id="name" placeholder="Name" value="Test User">
+        <input type="text" id="phone" placeholder="Phone" value="01700000999">
+        <input type="password" id="password" placeholder="Password" value="test123">
+        <button onclick="testRegister()">Test Register</button>
+    </div>
+    
+    <div class="test-form">
+        <button onclick="testServer()">Test Server Connection</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+    
+    <div id="log"></div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            logDiv.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '<br>';
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        async function testServer() {
+            log('Testing server connection...');
+            try {
+                const response = await fetch('/api/books');
+                log('Server response status: ' + response.status);
+                const data = await response.json();
+                log('Server data: ' + JSON.stringify(data));
+            } catch (error) {
+                log('Server connection failed: ' + error.message);
+            }
+        }
+
+        async function testRegister() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            
+            log('Testing registration with: ' + JSON.stringify({name, phone, password}));
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, password })
+                });
+                
+                log('Registration response status: ' + response.status);
+                const result = await response.json();
+                log('Registration result: ' + JSON.stringify(result));
+                
+                if (response.ok) {
+                    log('SUCCESS: Registration completed!');
+                } else {
+                    log('ERROR: ' + result.error);
+                }
+            } catch (error) {
+                log('NETWORK ERROR: ' + error.message);
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        // Auto test server on load
+        window.onload = () => {
+            log('Debug page loaded');
+            testServer();
+        };
+    </script>
+    <script src="js/universal-loader.js"></script>
+</body>
+</html>

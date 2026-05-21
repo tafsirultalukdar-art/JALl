@@ -1,0 +1,44 @@
+{
+  "name": "jagroto-assim-library",
+  "version": "1.0.0",
+  "description": "Library Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build:prod": "node scripts/build.js",
+    "start:prod": "node dist/server.js",
+    "simple": "node simple-server.js",
+    "test": "node test-site.js",
+    "test:watch": "nodemon test-site.js",
+    "setup-admin": "node setup-admin.js",
+    "create-admin": "node create-test-admin.js",
+    "check-server": "node check-server.js",
+    "fix-dashboard": "node fix-admin-dashboard.js",
+    "fix-all": "node fix-all.js",
+    "migrate-books": "node migrate-books.js",
+    "reset-quantities": "node reset-book-quantities.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.3",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^6.11.2",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.2",
+    "multer": "^2.0.2",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.12",
+    "twilio": "^5.12.0",
+    "validator": "^13.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

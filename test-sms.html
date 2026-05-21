@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Service Test - জাগ্রত আছিম লাইব্রেরি</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 1rem;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 2rem;
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 SMS Service Test</h1>
+        <p>এই পেজটি শুধুমাত্র SMS service test করার জন্য। Production এ এটি ব্যবহার করবেন না।</p>
+        
+        <div class="form-group">
+            <label for="phone">ফোন নম্বর:</label>
+            <input type="tel" id="phone" placeholder="01712345678" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="name">নাম:</label>
+            <input type="text" id="name" placeholder="John Doe" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="memberId">সদস্য আইডি:</label>
+            <input type="text" id="memberId" placeholder="JAL-2025-0001">
+        </div>
+        
+        <div class="form-group">
+            <label for="smsType">SMS Type:</label>
+            <select id="smsType">
+                <option value="approval">Member Approval</option>
+                <option value="rejection">Member Rejection</option>
+                <option value="custom">Custom Message</option>
+            </select>
+        </div>
+        
+        <div class="form-group" id="customMessageGroup" style="display: none;">
+            <label for="customMessage">Custom Message:</label>
+            <textarea id="customMessage" rows="4" placeholder="আপনার কাস্টম মেসেজ লিখুন..."></textarea>
+        </div>
+        
+        <div class="form-group" id="rejectionReasonGroup" style="display: none;">
+            <label for="rejectionReason">Rejection Reason:</label>
+            <input type="text" id="rejectionReason" placeholder="প্রত্যাখ্যানের কারণ">
+        </div>
+        
+        <button onclick="sendTestSMS()">📤 Send Test SMS</button>
+        <button onclick="clearForm()">🗑️ Clear Form</button>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        // Show/hide fields based on SMS type
+        document.getElementById('smsType').addEventListener('change', function() {
+            const smsType = this.value;
+            const customGroup = document.getElementById('customMessageGroup');
+            const rejectionGroup = document.getElementById('rejectionReasonGroup');
+            
+            customGroup.style.display = smsType === 'custom' ? 'block' : 'none';
+            rejectionGroup.style.display = smsType === 'rejection' ? 'block' : 'none';
+        });
+
+        async function sendTestSMS() {
+            const phone = document.getElementById('phone').value.trim();
+            const name = document.getElementById('name').value.trim();
+            const memberId = document.getElementById('memberId').value.trim();
+            const smsType = document.getElementById('smsType').value;
+            const customMessage = document.getElementById('customMessage').value.trim();
+            const rejectionReason = document.getElementById('rejectionReason').value.trim();
+            const resultDiv = document.getElementById('result');
+
+            if (!phone || !name) {
+                showResult('error', 'ফোন নম্বর এবং নাম আবশ্যক।');
+                return;
+            }
+
+            // Validate phone number
+            const phoneRegex = /^01[3-9]\d{8}$/;
+            if (!phoneRegex.test(phone)) {
+                showResult('error', 'সঠিক বাংলাদেশী ফোন নম্বর লিখুন (যেমন: 01712345678)');
+                return;
+            }
+
+            if (smsType === 'approval' && !memberId) {
+                showResult('error', 'Approval SMS এর জন্য সদস্য আইডি আবশ্যক।');
+                return;
+            }
+
+            if (smsType === 'custom' && !customMessage) {
+                showResult('error', 'Custom message লিখুন।');
+                return;
+            }
+
+            showResult('warning', '📤 SMS পাঠানো হচ্ছে...');
+
+            try {
+                let endpoint = '';
+                let payload = { phone, name };
+
+                switch (smsType) {
+                    case 'approval':
+                        endpoint = '/api/test/sms/approval';
+                        payload.memberId = memberId;
+                        break;
+                    case 'rejection':
+                        endpoint = '/api/test/sms/rejection';
+                        payload.reason = rejectionReason;
+                        break;
+                    case 'custom':
+                        endpoint = '/api/test/sms/custom';
+                        payload.message = customMessage;
+                        break;
+                }
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showResult('success', `✅ SMS সফলভাবে পাঠানো হয়েছে! Provider: ${data.provider || 'Unknown'}`);
+                } else {
+                    showResult('error', `❌ SMS পাঠাতে ব্যর্থ: ${data.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                console.error('SMS test error:', error);
+                showResult('error', `❌ Error: ${error.message}`);
+            }
+        }
+
+        function showResult(type, message) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = `result ${type}`;
+            resultDiv.innerHTML = message;
+            resultDiv.style.display = 'block';
+        }
+
+        function clearForm() {
+            document.getElementById('phone').value = '';
+            document.getElementById('name').value = '';
+            document.getElementById('memberId').value = '';
+            document.getElementById('customMessage').value = '';
+            document.getElementById('rejectionReason').value = '';
+            document.getElementById('smsType').value = 'approval';
+            document.getElementById('customMessageGroup').style.display = 'none';
+            document.getElementById('rejectionReasonGroup').style.display = 'none';
+            document.getElementById('result').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

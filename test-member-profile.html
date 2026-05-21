@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Member Profile - Jagroto Assim Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        .info { background: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 15px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        input { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Member Profile Test Page</h1>
+    
+    <div class="test-section info">
+        <h3>Test Instructions</h3>
+        <p>এই page টি member profile update এর functionality test করার জন্য তৈরি করা হয়েছে।</p>
+        <ol>
+            <li>প্রথমে member হিসেবে login করুন</li>
+            <li>নিচের buttons গুলো ব্যবহার করে test করুন</li>
+            <li>Profile update কাজ করছে কিনা দেখুন</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>Authentication Test</h3>
+        <button class="btn-primary" onclick="testAuth()">Check Authentication</button>
+        <button class="btn-success" onclick="testMemberData()">Get Member Data</button>
+        <div id="auth-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Profile Update Test</h3>
+        <input type="text" id="test-name" placeholder="Full Name">
+        <input type="email" id="test-email" placeholder="Email">
+        <input type="text" id="test-phone" placeholder="Phone">
+        <input type="text" id="test-address" placeholder="Address">
+        <br>
+        <button class="btn-success" onclick="testProfileUpdate()">Test Profile Update</button>
+        <div id="update-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Profile Picture Test</h3>
+        <input type="file" id="test-profile-pic" accept="image/*">
+        <button class="btn-success" onclick="testProfilePicture()">Test Profile Picture Upload</button>
+        <div id="pic-result"></div>
+    </div>
+
+    <script>
+        async function testAuth() {
+            const resultDiv = document.getElementById('auth-result');
+            try {
+                const response = await fetch('/api/auth/me', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ Authentication successful! Member: ${data.fullName || data.name}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Authentication failed: ${response.status}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        async function testMemberData() {
+            const resultDiv = document.getElementById('auth-result');
+            try {
+                const memberData = localStorage.getItem('memberData');
+                if (memberData) {
+                    const data = JSON.parse(memberData);
+                    resultDiv.innerHTML = `<div class="success">✅ Local member data found: ${JSON.stringify(data, null, 2)}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ No local member data found</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error reading member data: ${error.message}</div>`;
+            }
+        }
+
+        async function testProfileUpdate() {
+            const resultDiv = document.getElementById('update-result');
+            const profileData = {
+                name: document.getElementById('test-name').value,
+                email: document.getElementById('test-email').value,
+                phone: document.getElementById('test-phone').value,
+                address: document.getElementById('test-address').value
+            };
+
+            try {
+                const response = await fetch('/api/auth/update-profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(profileData)
+                });
+
+                if (response.ok) {
+                    const updatedData = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ Profile updated successfully! Updated data: ${JSON.stringify(updatedData, null, 2)}</div>`;
+                } else {
+                    const error = await response.json();
+                    resultDiv.innerHTML = `<div class="error">❌ Profile update failed: ${error.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        async function testProfilePicture() {
+            const resultDiv = document.getElementById('pic-result');
+            const fileInput = document.getElementById('test-profile-pic');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                resultDiv.innerHTML = `<div class="error">❌ Please select a file first</div>`;
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('profilePic', file);
+
+                const response = await fetch('/api/auth/profile-picture', {
+                    method: 'PUT',
+                    credentials: 'same-origin',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ Profile picture updated! Path: ${data.profile_pic}</div>`;
+                } else {
+                    const error = await response.json();
+                    resultDiv.innerHTML = `<div class="error">❌ Profile picture update failed: ${error.error || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+
+        // Auto-test on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            testAuth();
+        });
+    </script>
+</body>
+</html>

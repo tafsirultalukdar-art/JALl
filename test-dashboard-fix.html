@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Dropdown Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        button { padding: 10px 15px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Member Menu Fix Test</h1>
+    
+    <div class="test">
+        <h3>Test Steps:</h3>
+        <ol>
+            <li>Member হিসেবে login করুন</li>
+            <li>Dashboard এ যান</li>
+            <li>Header এ আপনার profile picture/name এ click করুন</li>
+            <li>Dropdown menu দেখা যাবে</li>
+            <li>"My Account" এ click করে account page এ যান</li>
+            <li>"Logout" এ click করে logout করুন</li>
+        </ol>
+    </div>
+
+    <div class="test">
+        <h3>Quick Fix Applied:</h3>
+        <ul>
+            <li>✅ Member dashboard HTML এ dropdown event listener যোগ করা হয়েছে</li>
+            <li>✅ Member-dashboard.js এ logout button ID ঠিক করা হয়েছে</li>
+            <li>✅ Member-auth.js এ navigation update করা হয়েছে</li>
+        </ul>
+    </div>
+
+    <div class="test">
+        <button onclick="window.location.href='../pages/member-dashboard.html'">Go to Dashboard</button>
+        <button onclick="window.location.href='../pages/member-login.html'">Go to Login</button>
+    </div>
+
+    <script>
+        console.log('Dashboard dropdown fix applied successfully!');
+        
+        // Test if member is logged in
+        const memberData = localStorage.getItem('memberData');
+        const isLoggedIn = localStorage.getItem('memberLoggedIn') === 'true';
+        
+        if (isLoggedIn && memberData) {
+            document.body.innerHTML += '<div class="test success"><h3>✅ Member is logged in!</h3><p>Member: ' + JSON.parse(memberData).name + '</p></div>';
+        } else {
+            document.body.innerHTML += '<div class="test error"><h3>❌ Member not logged in</h3><p>Please login first to test dashboard functionality</p></div>';
+        }
+    </script>
+</body>
+</html>

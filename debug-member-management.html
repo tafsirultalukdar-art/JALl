@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Member Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { padding: 8px 16px; margin: 5px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Debug Member Management</h1>
+    
+    <div class="section">
+        <h3>📋 Pending Applications</h3>
+        <button onclick="loadPendingApplications()">Load Pending Applications</button>
+        <div id="pending-result" class="result">Click button to load...</div>
+        <table id="pending-table" style="display:none;">
+            <thead>
+                <tr><th>Date</th><th>Name</th><th>Phone</th><th>Status</th></tr>
+            </thead>
+            <tbody id="pending-tbody"></tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>👥 Registered Members</h3>
+        <button onclick="loadRegisteredMembers()">Load Registered Members</button>
+        <div id="members-result" class="result">Click button to load...</div>
+        <table id="members-table" style="display:none;">
+            <thead>
+                <tr><th>Join Date</th><th>Member ID</th><th>Name</th><th>Phone</th><th>Status</th></tr>
+            </thead>
+            <tbody id="members-tbody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadPendingApplications() {
+            const resultDiv = document.getElementById('pending-result');
+            const table = document.getElementById('pending-table');
+            const tbody = document.getElementById('pending-tbody');
+            
+            resultDiv.innerHTML = '🔄 Loading...';
+            table.style.display = 'none';
+            
+            try {
+                console.log('🔄 Fetching pending applications...');
+                const response = await fetch('/api/application/pending', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'include'
+                });
+                
+                console.log('✅ Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('✅ Data received:', data);
+                
+                if (data.success && data.applications) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `✅ Success! Found ${data.applications.length} pending applications`;
+                    
+                    tbody.innerHTML = '';
+                    data.applications.forEach(app => {
+                        const row = tbody.insertRow();
+                        row.innerHTML = `
+                            <td>${new Date(app.createdAt).toLocaleDateString()}</td>
+                            <td>${app.fullName}</td>
+                            <td>${app.phoneNumber}</td>
+                            <td>${app.status}</td>
+                        `;
+                    });
+                    
+                    table.style.display = 'table';
+                } else {
+                    throw new Error('Invalid response format');
+                }
+                
+            } catch (error) {
+                console.error('❌ Error:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+
+        async function loadRegisteredMembers() {
+            const resultDiv = document.getElementById('members-result');
+            const table = document.getElementById('members-table');
+            const tbody = document.getElementById('members-tbody');
+            
+            resultDiv.innerHTML = '🔄 Loading...';
+            table.style.display = 'none';
+            
+            try {
+                console.log('🔄 Fetching registered members...');
+                const response = await fetch('/api/admin/members/all?status=all&limit=50', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'include'
+                });
+                
+                console.log('✅ Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('✅ Data received:', data);
+                
+                if (data.members && Array.isArray(data.members)) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `✅ Success! Found ${data.members.length} registered members`;
+                    
+                    tbody.innerHTML = '';
+                    data.members.forEach(member => {
+                        const row = tbody.insertRow();
+                        row.innerHTML = `
+                            <td>${member.join_date ? new Date(member.join_date).toLocaleDateString() : 'N/A'}</td>
+                            <td>${member.memberId || 'No ID'}</td>
+                            <td>${member.fullName || member.name || 'N/A'}</td>
+                            <td>${member.phone || 'N/A'}</td>
+                            <td>${member.status || 'N/A'}</td>
+                        `;
+                    });
+                    
+                    table.style.display = 'table';
+                } else {
+                    throw new Error('Invalid response format');
+                }
+                
+            } catch (error) {
+                console.error('❌ Error:', error);
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ Error: ${error.message}`;
+            }
+        }
+
+        // Auto-load on page load
+        window.addEventListener('load', () => {
+            console.log('🚀 Debug page loaded');
+            setTimeout(() => {
+                loadPendingApplications();
+                loadRegisteredMembers();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

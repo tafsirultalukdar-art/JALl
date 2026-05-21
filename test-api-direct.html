@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Direct Member Create</title>
+</head>
+<body>
+    <h1>Test Direct Member Create API</h1>
+    <button onclick="testAPI()">Test Create Member</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const testData = {
+                fullName: "Test Member",
+                phone: "01712345679",
+                password: "test123",
+                email: "test2@example.com",
+                gender: "male",
+                dateOfBirth: "1995-01-01",
+                address: "Test Address",
+                district: "Mymensingh",
+                occupation: "Student",
+                educationLevel: "Bachelor",
+                memberId: "JAL-0002"
+            };
+
+            try {
+                const response = await fetch('/api/admin/members/direct-create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                const result = await response.json();
+                
+                document.getElementById('result').innerHTML = `
+                    <h3>Response Status: ${response.status}</h3>
+                    <pre>${JSON.stringify(result, null, 2)}</pre>
+                `;
+                
+                console.log('Response:', result);
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

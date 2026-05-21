@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="header-logo-link">
+                <div class="header-content">
+                    <img src="images/jagroto.jpeg" alt="Logo" class="logo">
+                    <div class="library-title">
+                        <h1>Test Navigation</h1>
+                    </div>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <nav class="main-nav" id="main-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="pages/books.html">Books</a>
+                <a href="pages/events.html">Events</a>
+                <a href="pages/complain.html">Feedback</a>
+                
+                <div class="login-dropdown" id="login-dropdown">
+                    <button class="cta-button" id="login-dropdown-btn">
+                        Login / Register
+                    </button>
+                    <div class="login-dropdown-menu" id="login-dropdown-menu">
+                        <a href="pages/member-login.html" class="dropdown-item">
+                            <span class="dropdown-icon">👤</span>
+                            <span class="dropdown-text">Login as Member</span>
+                        </a>
+                        <a href="admin/index.html" class="dropdown-item">
+                            <span class="dropdown-icon">👨💼</span>
+                            <span class="dropdown-text">Login as Admin</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding: 50px 20px; text-align: center;">
+        <h2>Navigation Test Page</h2>
+        <p>Test the navigation menu and hover effects:</p>
+        <ul style="list-style: none; padding: 20px;">
+            <li>✅ Hover over navigation links to see underline animation</li>
+            <li>✅ Active page should be highlighted with readable text</li>
+            <li>✅ Mobile menu should work on small screens</li>
+            <li>✅ Login dropdown should work</li>
+        </ul>
+    </main><script src="js/universal-loader.js"></script></body>
+</html>

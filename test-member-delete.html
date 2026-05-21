@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Member Delete</title>
+</head>
+<body>
+    <h1>Member Delete Test</h1>
+    <button onclick="testDeleteAPI()">Test Delete API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testDeleteAPI() {
+            try {
+                // First get all members
+                const response = await fetch('/api/admin/members/all', {
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                console.log('Members:', data);
+                
+                document.getElementById('result').innerHTML = `
+                    <h3>Members Found: ${data.members?.length || 0}</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

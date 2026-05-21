@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin API Test</title>
+</head>
+<body>
+    <h1>Admin API Test</h1>
+    <button onclick="testAuth()">Test Auth</button>
+    <button onclick="testMembers()">Test Members</button>
+    <button onclick="testApplications()">Test Applications</button>
+    
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        async function testAuth() {
+            try {
+                const res = await fetch('/api/admin/me', { credentials: 'include' });
+                const data = await res.json();
+                results.innerHTML = `<h3>Auth Test:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (err) {
+                results.innerHTML = `<h3>Auth Error:</h3><pre>${err.message}</pre>`;
+            }
+        }
+        
+        async function testMembers() {
+            try {
+                const res = await fetch('/api/admin/members/all', { 
+                    credentials: 'include',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                const data = await res.json();
+                results.innerHTML = `<h3>Members Test:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (err) {
+                results.innerHTML = `<h3>Members Error:</h3><pre>${err.message}</pre>`;
+            }
+        }
+        
+        async function testApplications() {
+            try {
+                const res = await fetch('/api/application/pending', { 
+                    credentials: 'include',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                const data = await res.json();
+                results.innerHTML = `<h3>Applications Test:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (err) {
+                results.innerHTML = `<h3>Applications Error:</h3><pre>${err.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>

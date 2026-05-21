@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-container { max-width: 600px; margin: 0 auto; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        input, button { padding: 10px; margin: 5px; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Admin Login Test</h1>
+        
+        <div>
+            <h3>Test Admin Login API</h3>
+            <input type="text" id="username" placeholder="Username (Phone)" value="01341860370">
+            <input type="password" id="password" placeholder="Password" value="jagroto1468">
+            <button onclick="testLogin()">Test Login</button>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function addResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong>: ${message}`;
+            results.appendChild(div);
+        }
+
+        async function testLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            addResult('Testing admin login...', 'info');
+            
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    addResult(`✅ Login successful! Admin: ${data.admin.name} (${data.admin.role})`, 'success');
+                    addResult(`Token stored in cookie. You can now access admin dashboard.`, 'success');
+                } else {
+                    addResult(`❌ Login failed: ${data.message}`, 'error');
+                }
+                
+            } catch (error) {
+                addResult(`❌ Network error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test server connection on page load
+        window.onload = async function() {
+            try {
+                const response = await fetch('/api/admin/me', {
+                    credentials: 'same-origin'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    addResult(`✅ Already logged in as: ${data.name} (${data.role})`, 'success');
+                } else {
+                    addResult('ℹ️ Not logged in. Please test login.', 'info');
+                }
+            } catch (error) {
+                addResult(`❌ Server connection error: ${error.message}`, 'error');
+            }
+        };
+    </script>
+</body>
+</html>

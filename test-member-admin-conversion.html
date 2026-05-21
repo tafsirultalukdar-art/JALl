@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member ↔ Admin Conversion Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        .info { background: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 15px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-warning { background: #ffc107; color: black; }
+        input, select { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; width: 200px; }
+        .form-group { margin: 10px 0; }
+        label { display: inline-block; width: 120px; }
+        .conversion-section { border: 2px solid #007bff; border-radius: 10px; padding: 20px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>🔄 Member ↔ Admin Conversion System</h1>
+    
+    <div class="test info">
+        <h3>✅ New Features Added:</h3>
+        <ul>
+            <li>✅ Member থেকে Admin বানানোর API: <code>POST /api/admin/members/:id/promote-to-admin</code></li>
+            <li>✅ Admin থেকে Member বানানোর API: <code>POST /api/admin/admins/:id/demote-to-member</code></li>
+            <li>✅ Automatic notification system</li>
+            <li>✅ Role-based conversion with validation</li>
+        </ul>
+    </div>
+
+    <div class="conversion-section">
+        <h3>👤➡️👨‍💼 Member to Admin Promotion</h3>
+        <div class="form-group">
+            <label>Member ID:</label>
+            <input type="text" id="member-id" placeholder="Enter Member MongoDB ID">
+        </div>
+        <div class="form-group">
+            <label>Admin Role:</label>
+            <select id="admin-role">
+                <option value="Admin">Admin</option>
+                <option value="Super Admin">Super Admin</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Admin Password:</label>
+            <input type="password" id="admin-password" placeholder="Enter admin password">
+        </div>
+        <button class="btn-success" onclick="promoteToAdmin()">Promote to Admin</button>
+        <div id="promote-result"></div>
+    </div>
+
+    <div class="conversion-section">
+        <h3>👨‍💼➡️👤 Admin to Member Demotion</h3>
+        <div class="form-group">
+            <label>Admin ID:</label>
+            <input type="text" id="admin-id" placeholder="Enter Admin MongoDB ID">
+        </div>
+        <div class="form-group">
+            <label>Member ID:</label>
+            <input type="text" id="new-member-id" placeholder="e.g., JAL-2025-0100">
+        </div>
+        <button class="btn-warning" onclick="demoteToMember()">Demote to Member</button>
+        <div id="demote-result"></div>
+    </div>
+
+    <div class="test">
+        <h3>📋 Quick Actions</h3>
+        <button class="btn-primary" onclick="getAllMembers()">Get All Members</button>
+        <button class="btn-primary" onclick="getAllAdmins()">Get All Admins</button>
+        <button class="btn-danger" onclick="clearResults()">Clear Results</button>
+        <div id="list-result"></div>
+    </div>
+
+    <div class="test">
+        <h3>🔗 Quick Links</h3>
+        <button class="btn-primary" onclick="window.open('../admin/manage-members.html', '_blank')">Manage Members</button>
+        <button class="btn-primary" onclick="window.open('../admin/manage-admins.html', '_blank')">Manage Admins</button>
+    </div>
+
+    <script>
+        async function promoteToAdmin() {
+            const resultDiv = document.getElementById('promote-result');
+            const memberId = document.getElementById('member-id').value;
+            const role = document.getElementById('admin-role').value;
+            const password = document.getElementById('admin-password').value;
+
+            if (!memberId || !password) {
+                resultDiv.innerHTML = '<div class="error">❌ Please fill all fields</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/members/${memberId}/promote-to-admin`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ role, password })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ ${result.message}<br>Admin ID: ${result.admin.id}<br>Name: ${result.admin.name}<br>Role: ${result.admin.role}</div>`;
+                } else {
+                    const error = await response.json();
+                    resultDiv.innerHTML = `<div class="error">❌ ${error.error || error.message}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network Error: ${error.message}</div>`;
+            }
+        }
+
+        async function demoteToMember() {
+            const resultDiv = document.getElementById('demote-result');
+            const adminId = document.getElementById('admin-id').value;
+            const memberId = document.getElementById('new-member-id').value;
+
+            if (!adminId || !memberId) {
+                resultDiv.innerHTML = '<div class="error">❌ Please fill all fields</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/admins/${adminId}/demote-to-member`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ memberId })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ ${result.message}<br>Member ID: ${result.member.memberId}<br>Name: ${result.member.name}<br>Phone: ${result.member.phone}<br><strong>Temp Password: temp123456</strong></div>`;
+                } else {
+                    const error = await response.json();
+                    resultDiv.innerHTML = `<div class="error">❌ ${error.message}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network Error: ${error.message}</div>`;
+            }
+        }
+
+        async function getAllMembers() {
+            const resultDiv = document.getElementById('list-result');
+            try {
+                const response = await fetch('/api/admin/members/all', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    let html = `<div class="success"><h4>📋 Members (${data.members.length}):</h4><ul>`;
+                    data.members.forEach(member => {
+                        html += `<li><strong>${member.fullName || member.name}</strong> - ID: ${member._id} - Member ID: ${member.memberId || 'N/A'} - Phone: ${member.phone}</li>`;
+                    });
+                    html += '</ul></div>';
+                    resultDiv.innerHTML = html;
+                } else {
+                    resultDiv.innerHTML = '<div class="error">❌ Failed to get members</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        async function getAllAdmins() {
+            const resultDiv = document.getElementById('list-result');
+            try {
+                const response = await fetch('/api/admin/admins', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin'
+                });
+                
+                if (response.ok) {
+                    const admins = await response.json();
+                    let html = `<div class="success"><h4>👨‍💼 Admins (${admins.length}):</h4><ul>`;
+                    admins.forEach(admin => {
+                        html += `<li><strong>${admin.name}</strong> - ID: ${admin._id} - Role: ${admin.role} - Phone: ${admin.phone} - Status: ${admin.isActive ? 'Active' : 'Inactive'}</li>`;
+                    });
+                    html += '</ul></div>';
+                    resultDiv.innerHTML = html;
+                } else {
+                    resultDiv.innerHTML = '<div class="error">❌ Failed to get admins</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('promote-result').innerHTML = '';
+            document.getElementById('demote-result').innerHTML = '';
+            document.getElementById('list-result').innerHTML = '';
+        }
+
+        // Auto-load data on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('Member-Admin Conversion Test Page Loaded');
+        });
+    </script>
+</body>
+</html>

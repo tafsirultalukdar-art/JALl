@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book ID Test - Jagroto Assim Library</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin: 20px; background: #f8f9fa; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .test-section { margin: 20px 0; padding: 20px; border: 2px solid #e5e7eb; border-radius: 8px; }
+        .success { border-color: #10b981; background: #f0fdf4; }
+        .error { border-color: #dc2626; background: #fef2f2; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #374151; }
+        input { width: 100%; padding: 10px; border: 2px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+        button { background: #10b981; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #059669; }
+        .result { margin-top: 15px; padding: 10px; border-radius: 6px; font-weight: 500; }
+        .book-list { margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: #f9fafb; font-weight: 600; }
+        .book-id { color: #10b981; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Book ID Test - জাগ্রত আছিম লাইব্রেরি</h1>
+        <p>এই পেজে আপনি test করতে পারবেন যে admin panel থেকে দেওয়া Book ID সঠিকভাবে save এবং display হচ্ছে কিনা।</p>
+
+        <div class="test-section">
+            <h3>🔧 নতুন বই যোগ করুন (Test)</h3>
+            <form id="testBookForm">
+                <div class="form-group">
+                    <label for="testBookId">Book ID (আপনার পছন্দের ID দিন):</label>
+                    <input type="text" id="testBookId" placeholder="যেমন: NOVEL-001, BK-123, TEST-BOOK-1" required>
+                </div>
+                <div class="form-group">
+                    <label for="testBookName">বইয়ের নাম:</label>
+                    <input type="text" id="testBookName" placeholder="যেমন: দেয়াল" required>
+                </div>
+                <div class="form-group">
+                    <label for="testWriter">লেখক:</label>
+                    <input type="text" id="testWriter" placeholder="যেমন: হুমায়ূন আহমেদ" required>
+                </div>
+                <div class="form-group">
+                    <label for="testCatalog">ক্যাটালগ:</label>
+                    <input type="text" id="testCatalog" placeholder="যেমন: উপন্যাস" required>
+                </div>
+                <div class="form-group">
+                    <label for="testQuantity">পরিমাণ:</label>
+                    <input type="number" id="testQuantity" value="1" min="1" required>
+                </div>
+                <button type="submit">বই যোগ করুন</button>
+            </form>
+            <div id="testResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>📋 বর্তমান বইয়ের তালিকা</h3>
+            <button onclick="loadBooks()">তালিকা রিফ্রেশ করুন</button>
+            <div class="book-list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Serial</th>
+                            <th>Book ID</th>
+                            <th>বইয়ের নাম</th>
+                            <th>লেখক</th>
+                            <th>ক্যাটালগ</th>
+                            <th>পরিমাণ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookTableBody">
+                        <tr><td colspan="6" style="text-align:center;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api/books';
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.innerHTML = `<div class="result" style="background: ${type === 'success' ? '#f0fdf4' : '#fef2f2'}; color: ${type === 'success' ? '#065f46' : '#991b1b'};">${message}</div>`;
+        }
+
+        // Add new book
+        document.getElementById('testBookForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const bookData = {
+                bookId: document.getElementById('testBookId').value.trim(),
+                name: document.getElementById('testBookName').value.trim(),
+                writer: document.getElementById('testWriter').value.trim(),
+                catalog: document.getElementById('testCatalog').value.trim(),
+                quantity: parseInt(document.getElementById('testQuantity').value)
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify(bookData)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Failed to add book');
+                }
+
+                const result = await response.json();
+                showNotification(`✅ সফল! বই যোগ হয়েছে। Book ID: ${result.bookId}`, 'success');
+                document.getElementById('testBookForm').reset();
+                loadBooks();
+            } catch (error) {
+                showNotification(`❌ ত্রুটি: ${error.message}`, 'error');
+            }
+        });
+
+        // Load books
+        async function loadBooks() {
+            try {
+                const response = await fetch(API_URL, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+
+                if (!response.ok) throw new Error('Failed to load books');
+
+                const books = await response.json();
+                const tbody = document.getElementById('bookTableBody');
+                
+                if (!books || books.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">কোন বই পাওয়া যায়নি</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = books.map((book, index) => `
+                    <tr>
+                        <td>${book.serial || (index + 1)}</td>
+                        <td class="book-id">${book.bookId || 'N/A'}</td>
+                        <td>${book.name || book.title || 'N/A'}</td>
+                        <td>${book.writer || book.author || 'N/A'}</td>
+                        <td>${book.catalog || book.genre || 'N/A'}</td>
+                        <td>${book.quantity || 0}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                document.getElementById('bookTableBody').innerHTML = 
+                    '<tr><td colspan="6" style="text-align:center; color: red;">বই লোড করতে ব্যর্থ</td></tr>';
+            }
+        }
+
+        // Load books on page load
+        loadBooks();
+    </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Management Fix Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        .info { background: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 15px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        input, select { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; width: 200px; }
+        .form-group { margin: 10px 0; }
+        label { display: inline-block; width: 120px; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Admin Management Fix Test</h1>
+    
+    <div class="test info">
+        <h3>✅ Fixed Issues:</h3>
+        <ul>
+            <li>✅ Added admin management routes to server.js</li>
+            <li>✅ Enhanced admins.js with proper authentication</li>
+            <li>✅ Added validation and error handling</li>
+            <li>✅ Fixed Admin model with required fields</li>
+            <li>✅ Added toggle admin status functionality</li>
+        </ul>
+    </div>
+
+    <div class="test">
+        <h3>🧪 Test Admin API</h3>
+        <button class="btn-primary" onclick="testGetAdmins()">Get All Admins</button>
+        <button class="btn-success" onclick="testAddAdmin()">Test Add Admin</button>
+        <div id="api-result"></div>
+    </div>
+
+    <div class="test">
+        <h3>➕ Quick Add Admin Test</h3>
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" id="test-name" value="Test Admin">
+        </div>
+        <div class="form-group">
+            <label>Phone:</label>
+            <input type="text" id="test-phone" value="01712345678">
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="test-email" value="test@admin.com">
+        </div>
+        <div class="form-group">
+            <label>Role:</label>
+            <select id="test-role">
+                <option value="Admin">Admin</option>
+                <option value="Super Admin">Super Admin</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="test-password" value="123456">
+        </div>
+        <button class="btn-success" onclick="addTestAdmin()">Add Test Admin</button>
+        <div id="add-result"></div>
+    </div>
+
+    <div class="test">
+        <h3>🔗 Quick Links</h3>
+        <button class="btn-primary" onclick="window.open('../admin/manage-admins.html', '_blank')">Open Manage Admins Page</button>
+        <button class="btn-primary" onclick="window.open('../admin/dashboard.html', '_blank')">Open Admin Dashboard</button>
+    </div>
+
+    <script>
+        async function testGetAdmins() {
+            const resultDiv = document.getElementById('api-result');
+            try {
+                const response = await fetch('/api/admin/admins', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin'
+                });
+                
+                if (response.ok) {
+                    const admins = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ Found ${admins.length} admins: ${JSON.stringify(admins, null, 2)}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ API Error: ${response.status} - ${response.statusText}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testAddAdmin() {
+            const resultDiv = document.getElementById('api-result');
+            const testData = {
+                name: 'API Test Admin',
+                phone: '01987654321',
+                email: 'apitest@admin.com',
+                role: 'Admin',
+                password: 'testpass123'
+            };
+
+            try {
+                const response = await fetch('/api/admin/admins', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(testData)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ Admin added successfully: ${result.message}</div>`;
+                } else {
+                    const error = await response.json();
+                    resultDiv.innerHTML = `<div class="error">❌ Add Admin Error: ${error.message}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network Error: ${error.message}</div>`;
+            }
+        }
+
+        async function addTestAdmin() {
+            const resultDiv = document.getElementById('add-result');
+            const adminData = {
+                name: document.getElementById('test-name').value,
+                phone: document.getElementById('test-phone').value,
+                email: document.getElementById('test-email').value,
+                role: document.getElementById('test-role').value,
+                password: document.getElementById('test-password').value
+            };
+
+            try {
+                const response = await fetch('/api/admin/admins', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(adminData)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    resultDiv.innerHTML = `<div class="success">✅ ${result.message}</div>`;
+                } else {
+                    const error = await response.json();
+                    resultDiv.innerHTML = `<div class="error">❌ ${error.message}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Network Error: ${error.message}</div>`;
+            }
+        }
+
+        // Auto-test on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('Admin Management Fix Test Page Loaded');
+            testGetAdmins();
+        });
+    </script>
+</body>
+</html>

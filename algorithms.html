@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete Algorithms Documentation for Jagroto Assim Library Management System">
+    <title>Algorithms Documentation - Jagroto Assim Library</title>
+    
+    <style>
+        /* ============================================
+           MOBILE-FIRST RESPONSIVE DESIGN
+           ============================================ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2E7D32;
+            --secondary-color: #4CAF50;
+            --accent-color: #FF6B35;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f5f5f5;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --border-color: #ddd;
+            --code-bg: #2d2d2d;
+            --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--light-bg);
+            padding-bottom: 60px;
+        }
+        
+        /* ============================================
+           HEADER STYLES
+           ============================================ */
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        
+        .nav-container {
+            background: white;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+        
+        .nav-toggle {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+        }
+        
+        .nav-toggle:after {
+            content: '▼';
+            float: right;
+            transition: transform 0.3s;
+        }
+        
+        .nav-toggle.active:after {
+            transform: rotate(180deg);
+        }
+        
+        .nav-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .nav-menu.active {
+            max-height: 2000px;
+        }
+        
+        .nav-menu a {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+        
+        .nav-menu a:hover {
+            background: var(--light-bg);
+            color: var(--primary-color);
+        }
+        
+        .nav-menu a.sub-item {
+            padding-left: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        /* ============================================
+           MAIN CONTENT
+           ============================================ */
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .section {
+            background: white;
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .section h3 {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .section h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin: 1rem 0 0.5rem;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           ALGORITHM CARD
+           ============================================ */
+        
+        .algorithm-card {
+            background: #fafafa;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .algorithm-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .algorithm-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .complexity-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           CODE BLOCKS
+           ============================================ */
+        
+        .code-block {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* ============================================
+           INFO BOXES
+           ============================================ */
+        
+        .info-box {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            border-left: 4px solid;
+        }
+        
+        .info-box.purpose {
+            background: #e3f2fd;
+            border-color: #2196F3;
+        }
+        
+        .info-box.complexity {
+            background: #fff3e0;
+            border-color: #FF9800;
+        }
+        
+        .info-box.note {
+            background: #f3e5f5;
+            border-color: #9C27B0;
+        }
+        
+        .info-box strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: inherit;
+        }
+        
+        /* ============================================
+           LISTS
+           ============================================ */
+        
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+        
+        /* ============================================
+           TABLES
+           ============================================ */
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        th {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        tr:hover {
+            background: var(--light-bg);
+        }
+        
+        /* ============================================
+           FLOATING ACTION BUTTON
+           ============================================ */
+        
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+        }
+        
+        .fab:active {
+            transform: scale(0.95);
+        }
+        
+        /* ============================================
+           SEARCH BAR
+           ============================================ */
+        
+        .search-container {
+            position: sticky;
+            top: 140px;
+            z-index: 998;
+            background: white;
+            padding: 1rem;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .section h2 {
+                font-size: 2rem;
+            }
+            
+            .section h3 {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 2rem;
+            }
+            
+            .section {
+                padding: 2rem;
+            }
+            
+            .code-block {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .nav-toggle {
+                display: none;
+            }
+            
+            .nav-menu {
+                max-height: none;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-menu a {
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 4px;
+            }
+            
+            .nav-menu a.sub-item {
+                padding-left: 1rem;
+            }
+        }
+        
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+        
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .highlight {
+            background: yellow;
+            padding: 0 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>📚 Algorithms Documentation</h1>
+        <p>জাগ্রত আছিম লাইব্রেরি ম্যানেজমেন্ট সিস্টেম</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <button class="nav-toggle" id="navToggle">📑 Table of Contents</button>
+        <div class="nav-menu" id="navMenu">
+            <a href="#overview">Overview</a>
+            <a href="#homepage" class="sub-item">1. Homepage</a>
+            <a href="#books" class="sub-item">2. Books Page</a>
+            <a href="#events" class="sub-item">3. Events Page</a>
+            <a href="#dashboard" class="sub-item">4. Member Dashboard</a>
+            <a href="#login" class="sub-item">5. Login</a>
+            <a href="#registration" class="sub-item">6. Registration</a>
+            <a href="#feedback" class="sub-item">7. Feedback</a>
+            <a href="#admin" class="sub-item">8. Admin Dashboard</a>
+            <a href="#search" class="sub-item">9. Search</a>
+            <a href="#borrowing" class="sub-item">10. Book Borrowing</a>
+            <a href="#performance">Performance</a>
+        </div>
+    </nav>
+
+    <!-- Search -->
+    <div class="search-container">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search algorithms..." />
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <h2>📖 Overview | সংক্ষিপ্ত বিবরণ</h2>
+            <p>এই ডকুমেন্টে Jagroto Assim Library Management System এর সব পেজের জন্য ব্যবহৃত algorithms এর বিস্তারিত বর্ণনা রয়েছে।</p>
+            
+            <div class="info-box note">
+                <strong>📝 Note:</strong>
+                প্রতিটি algorithm এ রয়েছে:
+                <ul>
+                    <li>Purpose (উদ্দেশ্য)</li>
+                    <li>Step-by-step logic</li>
+                    <li>Time & Space Complexity</li>
+                    <li>Implementation details</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 1. Homepage Algorithms -->
+        <section id="homepage" class="section">
+            <h2>1️⃣ Homepage Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 1.1: Dynamic Stats Loading</span>
+                    <span class="complexity-badge">O(1)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose | উদ্দেশ্য:</strong>
+                    Homepage-এ real-time library statistics display করা
+                </div>
+                
+                <div class="code-block">
+<pre>ALGORITHM LoadHomepageStats()
+INPUT: None
+OUTPUT: Display total books, members, borrowed count
+
+1. START
+2. Initialize API endpoint: '/api/content/stats'
+3. FETCH statistics from server
+4. IF fetch successful THEN
+   a. Parse JSON response
+   b. Extract totalBooks, totalMembers, totalBorrowed
+   c. Update DOM elements:
+      - #total-books ← totalBooks
+      - #total-members ← totalMembers
+      - #total-borrowed ← totalBorrowed
+   d. Animate numbers (count-up effect)
+5. ELSE
+   a. Display fallback values
+   b. Show error message in console
+6. END IF
+7. STOP</pre>
+                </div>
+                
+                <div class="info-box complexity">
+                    <strong>⏱️ Complexity:</strong>
+                    <ul>
+                        <li>Time Complexity: O(1)</li>
+                        <li>Space Complexity: O(1)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 1.2: Authentication State Detection</span>
+                    <span class="complexity-badge">O(1)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    User logged in আছে কিনা check করা এবং appropriate UI show করা
+                </div>
+                
+                <div class="code-block">
+<pre>ALGORITHM CheckAuthenticationState()
+INPUT: None
+OUTPUT: Show/hide login dropdown or member menu
+
+1. START
+2. Check localStorage for 'memberToken'
+3. IF token exists THEN
+   a. Validate token with API: '/api/auth/verify'
+   b. IF valid THEN
+      i. Hide login dropdown
+      ii. Show member menu
+      iii. Load member name and avatar
+      iv. RETURN true
+   c. ELSE
+      i. Remove invalid token
+      ii. Show login dropdown
+      iii. RETURN false
+4. ELSE
+   a. Show login dropdown
+   b. RETURN false
+5. END IF
+6. STOP</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Books Page Algorithms -->
+        <section id="books" class="section">
+            <h2>2️⃣ Books Page Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 2.1: Book Search with Fuzzy Matching</span>
+                    <span class="complexity-badge">O(n log n)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    User query অনুযায়ী books search করা (multi-field search)
+                </div>
+                
+                <div class="code-block">
+<pre>ALGORITHM SearchBooks(searchQuery)
+INPUT: searchQuery (string)
+OUTPUT: Filtered and sorted book list
+
+1. START
+2. Convert searchQuery to lowercase
+3. Initialize matchedBooks = []
+4. FOR each book IN bookDatabase DO
+   a. Calculate relevance score:
+      i. Exact match in Book ID = 100 points
+      ii. Exact match in Book Name = 90 points
+      iii. Exact match in Writer = 80 points
+      iv. Exact match in Catalog = 70 points
+      v. Partial match in Book Name = 60 points
+      vi. Partial match in Writer = 50 points
+      vii. Partial match in Catalog = 40 points
+   b. IF score > 0 THEN
+      i. Add book to matchedBooks with score
+5. END FOR
+6. Sort matchedBooks by score (descending)
+7. IF matchedBooks is empty THEN
+   a. Display "No books found" message
+8. ELSE
+   a. Display matchedBooks in table
+9. END IF
+10. STOP</pre>
+                </div>
+                
+                <div class="info-box complexity">
+                    <strong>⏱️ Complexity:</strong>
+                    <ul>
+                        <li>Time Complexity: O(n log n) where n = number of books</li>
+                        <li>Space Complexity: O(n)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 2.2: Table Sorting</span>
+                    <span class="complexity-badge">O(n log n)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    Serial, Writer, Catalog column অনুযায়ী sorting
+                </div>
+                
+                <p><strong>Features:</strong></p>
+                <ul>
+                    <li>Multi-column sorting</li>
+                    <li>Toggle ascending/descending</li>
+                    <li>Bengali language support (localeCompare)</li>
+                    <li>Visual sort indicators</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 2.3: Pagination System</span>
+                    <span class="complexity-badge">O(n)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    Large book list কে pages এ divide করা
+                </div>
+                
+                <p><strong>Key Points:</strong></p>
+                <ul>
+                    <li>Configurable items per page</li>
+                    <li>Dynamic page generation</li>
+                    <li>Previous/Next navigation</li>
+                    <li>Current page highlighting</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Events Page -->
+        <section id="events" class="section">
+            <h2>3️⃣ Events Page Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 3.1: Event Status Classifier</span>
+                    <span class="complexity-badge">O(1)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    Event date অনুযায়ী status determine করা (upcoming/ongoing/ended)
+                </div>
+                
+                <p><strong>Status Classification:</strong></p>
+                <ul>
+                    <li><strong>Upcoming:</strong> currentDate < startDate</li>
+                    <li><strong>Ongoing:</strong> startDate ≤ currentDate ≤ endDate</li>
+                    <li><strong>Ended:</strong> currentDate > endDate</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 3.2: Event Filtering</span>
+                    <span class="complexity-badge">O(n)</span>
+                </div>
+                
+                <p><strong>Filter Options:</strong></p>
+                <ul>
+                    <li>All Events</li>
+                    <li>Upcoming Events</li>
+                    <li>Ongoing Events</li>
+                    <li>Past Events</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. Member Dashboard -->
+        <section id="dashboard" class="section">
+            <h2>4️⃣ Member Dashboard Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 4.1: Dashboard Data Aggregation</span>
+                    <span class="complexity-badge">O(1) parallel</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    Member-এর complete profile data একসাথে load করা
+                </div>
+                
+                <p><strong>Parallel Fetching:</strong></p>
+                <ul>
+                    <li>Member profile ('/api/auth/profile')</li>
+                    <li>Borrowed books ('/api/books/borrowed')</li>
+                    <li>Notifications ('/api/notifications')</li>
+                    <li>Membership stats ('/api/auth/stats')</li>
+                </ul>
+                
+                <div class="info-box note">
+                    <strong>Optimization:</strong>
+                    Using Promise.all() for parallel requests reduces total wait time
+                </div>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 4.2: Notification Priority Sorting</span>
+                    <span class="complexity-badge">O(n log n)</span>
+                </div>
+                
+                <p><strong>Priority Weights:</strong></p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Priority</th>
+                                <th>Weight</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Urgent</td>
+                                <td>100</td>
+                                <td>Overdue books</td>
+                            </tr>
+                            <tr>
+                                <td>Important</td>
+                                <td>75</td>
+                                <td>Due date reminder</td>
+                            </tr>
+                            <tr>
+                                <td>Normal</td>
+                                <td>50</td>
+                                <td>General updates</td>
+                            </tr>
+                            <tr>
+                                <td>Low</td>
+                                <td>25</td>
+                                <td>Event announcements</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Login -->
+        <section id="login" class="section">
+            <h2>5️⃣ Login Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 5.1: Secure Login Authentication</span>
+                    <span class="complexity-badge">O(1)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    Member credentials verify করে secure login provide করা
+                </div>
+                
+                <p><strong>Security Features:</strong></p>
+                <ul>
+                    <li>JWT token-based authentication</li>
+                    <li>Password hashing (bcrypt)</li>
+                    <li>Failed attempt tracking</li>
+                    <li>Temporary lockout after 3 failed attempts</li>
+                    <li>Session expiry management</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 6. Registration -->
+        <section id="registration" class="section">
+            <h2>6️⃣ Registration Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 6.1: Multi-step Form Validation</span>
+                    <span class="complexity-badge">O(n)</span>
+                </div>
+                
+                <p><strong>Validation Steps:</strong></p>
+                <ol>
+                    <li><strong>Personal Information</strong>
+                        <ul>
+                            <li>Name validation (min 3 chars, no numbers)</li>
+                            <li>Email format validation</li>
+                            <li>Phone validation (BD format)</li>
+                            <li>Age validation (10-100 years)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Address Information</strong>
+                        <ul>
+                            <li>Present address (min 10 chars)</li>
+                            <li>Village, Post Office, Upazila, District</li>
+                        </ul>
+                    </li>
+                    <li><strong>Account Setup</strong>
+                        <ul>
+                            <li>Password strength validation</li>
+                            <li>Confirm password matching</li>
+                        </ul>
+                    </li>
+                    <li><strong>Terms & Conditions</strong></li>
+                </ol>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 6.2: Password Strength Meter</span>
+                    <span class="complexity-badge">O(n)</span>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Score</th>
+                                <th>Label</th>
+                                <th>Color</th>
+                                <th>Requirements</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0-30</td>
+                                <td>Weak</td>
+                                <td>Red</td>
+                                <td>Too short or simple</td>
+                            </tr>
+                            <tr>
+                                <td>30-60</td>
+                                <td>Fair</td>
+                                <td>Orange</td>
+                                <td>Basic requirements met</td>
+                            </tr>
+                            <tr>
+                                <td>60-80</td>
+                                <td>Good</td>
+                                <td>Yellow</td>
+                                <td>Strong with variety</td>
+                            </tr>
+                            <tr>
+                                <td>80-100</td>
+                                <td>Strong</td>
+                                <td>Green</td>
+                                <td>Excellent security</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 6.3: Member ID Generation</span>
+                    <span class="complexity-badge">O(1)</span>
+                </div>
+                
+                <p><strong>Format:</strong> JAL-YYYY-XXXX</p>
+                <ul>
+                    <li><strong>JAL:</strong> Jagroto Assim Library</li>
+                    <li><strong>YYYY:</strong> Current year</li>
+                    <li><strong>XXXX:</strong> Sequential 4-digit number</li>
+                </ul>
+                <p><strong>Example:</strong> JAL-2025-0001</p>
+            </div>
+        </section>
+
+        <!-- 7. Feedback -->
+        <section id="feedback" class="section">
+            <h2>7️⃣ Feedback System Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 7.2: Feedback Priority Determination</span>
+                    <span class="complexity-badge">O(k)</span>
+                </div>
+                
+                <div class="info-box purpose">
+                    <strong>Purpose:</strong>
+                    Feedback urgency অনুযায়ী priority assign করা
+                </div>
+                
+                <p><strong>Priority Calculation:</strong></p>
+                <ul>
+                    <li>Complaint: +50 points</li>
+                    <li>Technical Issue: +40 points</li>
+                    <li>Suggestion: +20 points</li>
+                    <li>Inquiry: +10 points</li>
+                    <li>Urgent keywords: +30 points each</li>
+                    <li>Premium member: +20 points</li>
+                </ul>
+                
+                <p><strong>Keywords:</strong> urgent, immediately, asap, critical, emergency</p>
+            </div>
+        </section>
+
+        <!-- 8. Admin Dashboard -->
+        <section id="admin" class="section">
+            <h2>8️⃣ Admin Dashboard Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 8.3: Book Inventory Management</span>
+                    <span class="complexity-badge">O(n)</span>
+                </div>
+                
+                <p><strong>Alert Triggers:</strong></p>
+                <ul>
+                    <li><strong>Low Availability:</strong> availableCopies/totalCopies < 20%</li>
+                    <li><strong>Out of Stock:</strong> availableCopies = 0</li>
+                    <li><strong>High Demand:</strong> requestCount > totalCopies × 2</li>
+                </ul>
+                
+                <div class="info-box note">
+                    <strong>Recommendations:</strong>
+                    System automatically suggests:
+                    <ul>
+                        <li>Books to reorder</li>
+                        <li>Stock quantity increases</li>
+                        <li>Waiting list notifications</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Search -->
+        <section id="search" class="section">
+            <h2>9️⃣ Global Search Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 9.1: Multi-field Search</span>
+                    <span class="complexity-badge">O(n+m+p)</span>
+                </div>
+                
+                <p><strong>Search Categories:</strong></p>
+                <ol>
+                    <li><strong>Books:</strong> Name, Writer, Catalog, Book ID</li>
+                    <li><strong>Events:</strong> Title, Description, Location</li>
+                    <li><strong>Members (Admin only):</strong> ID, Name, Email, Phone</li>
+                </ol>
+                
+                <p><strong>Complexity:</strong></p>
+                <ul>
+                    <li>n = number of books</li>
+                    <li>m = number of events</li>
+                    <li>p = number of members</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 9.2: Auto-complete Suggestions</span>
+                    <span class="complexity-badge">O(log n)</span>
+                </div>
+                
+                <p><strong>Ranking Criteria:</strong></p>
+                <ol>
+                    <li>Exact prefix matches (highest)</li>
+                    <li>Popularity score (search frequency)</li>
+                    <li>Recent searches by user</li>
+                </ol>
+                <p><strong>Limit:</strong> Top 10 suggestions</p>
+            </div>
+        </section>
+
+        <!-- 10. Book Borrowing -->
+        <section id="borrowing" class="section">
+            <h2>🔟 Book Borrowing Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 10.1: Borrow Request Validation</span>
+                    <span class="complexity-badge">O(1)</span>
+                </div>
+                
+                <p><strong>Eligibility Checks:</strong></p>
+                <ol>
+                    <li>Account not suspended</li>
+                    <li>Membership not expired</li>
+                    <li>Under borrow limit (default: 5 books)</li>
+                    <li>No overdue books</li>
+                    <li>Book available (copies > 0)</li>
+                </ol>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 10.2: Late Fee Calculation</span>
+                    <span class="complexity-badge">O(1)</span>
+                </div>
+                
+                <p><strong>Fee Structure:</strong></p>
+                <ul>
+                    <li><strong>Base Fee:</strong> 5 BDT per day overdue</li>
+                    <li><strong>Penalty:</strong> +50 BDT if overdue > 30 days</li>
+                </ul>
+                
+                <div class="code-block">
+<pre>IF daysOverdue > 0 THEN
+   lateFee = daysOverdue × 5
+   IF daysOverdue > 30 THEN
+      lateFee += 50
+   END IF
+ELSE
+   lateFee = 0
+END IF</pre>
+                </div>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Algorithm 10.3: Book Recommendation</span>
+                    <span class="complexity-badge">O(n×m)</span>
+                </div>
+                
+                <p><strong>Recommendation Methods:</strong></p>
+                <ol>
+                    <li><strong>Collaborative Filtering:</strong>
+                        <ul>
+                            <li>Find similar members (Jaccard index)</li>
+                            <li>Suggest books they borrowed</li>
+                            <li>Top 5 recommendations</li>
+                        </ul>
+                    </li>
+                    <li><strong>Content-Based Filtering:</strong>
+                        <ul>
+                            <li>Analyze preferred categories</li>
+                            <li>Match book catalogs</li>
+                            <li>Top 5 recommendations</li>
+                        </ul>
+                    </li>
+                    <li><strong>Trending Books:</strong>
+                        <ul>
+                            <li>Most borrowed in last 30 days</li>
+                            <li>Top 3 recommendations</li>
+                        </ul>
+                    </li>
+                    <li><strong>New Arrivals:</strong>
+                        <ul>
+                            <li>Recently added books (last 60 days)</li>
+                            <li>Match with preferences</li>
+                            <li>Top 2 recommendations</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <p><strong>Total:</strong> Up to 15 recommendations</p>
+            </div>
+        </section>
+
+        <!-- Performance Optimization -->
+        <section id="performance" class="section">
+            <h2>⚡ Performance Optimization Algorithms</h2>
+            
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Lazy Loading for Images</span>
+                    <span class="complexity-badge">O(n)</span>
+                </div>
+                
+                <p><strong>Implementation:</strong></p>
+                <ul>
+                    <li>Intersection Observer API</li>
+                    <li>Threshold: 10% visibility</li>
+                    <li>Root margin: 50px before visible</li>
+                    <li>Progressive loading</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-card">
+                <div class="algorithm-header">
+                    <span class="algorithm-title">Data Caching Strategy</span>
+                    <span class="complexity-badge">O(1) hit</span>
+                </div>
+                
+                <p><strong>Cache Management:</strong></p>
+                <ul>
+                    <li><strong>Storage:</strong> localStorage</li>
+                    <li><strong>TTL:</strong> Configurable expiry time</li>
+                    <li><strong>Cache Hit:</strong> O(1) - instant return</li>
+                    <li><strong>Cache Miss:</strong> O(n) - fetch and cache</li>
+                </ul>
+                
+                <div class="info-box note">
+                    <strong>Benefits:</strong>
+                    <ul>
+                        <li>Reduced API calls</li>
+                        <li>Faster page loads</li>
+                        <li>Better user experience</li>
+                        <li>Lower server load</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary" class="section">
+            <h2>📊 Complexity Summary</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Use Case</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Book Search</td>
+                            <td>O(n log n)</td>
+                            <td>O(n)</td>
+                            <td>Search books</td>
+                        </tr>
+                        <tr>
+                            <td>Table Sorting</td>
+                            <td>O(n log n)</td>
+                            <td>O(n)</td>
+                            <td>Sort columns</td>
+                        </tr>
+                        <tr>
+                            <td>Event Filtering</td>
+                            <td>O(n)</td>
+                            <td>O(n)</td>
+                            <td>Filter events</td>
+                        </tr>
+                        <tr>
+                            <td>Authentication</td>
+                            <td>O(1)</td>
+                            <td>O(1)</td>
+                            <td>Login/Logout</td>
+                        </tr>
+                        <tr>
+                            <td>Dashboard Load</td>
+                            <td>O(1) parallel</td>
+                            <td>O(n)</td>
+                            <td>Load data</td>
+                        </tr>
+                        <tr>
+                            <td>Recommendations</td>
+                            <td>O(n × m)</td>
+                            <td>O(k)</td>
+                            <td>Book suggestions</td>
+                        </tr>
+                        <tr>
+                            <td>Caching</td>
+                            <td>O(1) hit</td>
+                            <td>O(d)</td>
+                            <td>Performance</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="section text-center">
+            <h3>📝 Notes</h3>
+            <p>এই algorithms গুলো real-world scenarios বিবেচনা করে design করা হয়েছে।</p>
+            <p>প্রতিটি algorithm security, performance, এবং user experience মাথায় রেখে implement করা হয়েছে।</p>
+            
+            <div class="mt-2">
+                <p><strong>Created by:</strong> AI Assistant for Jagroto Assim Library</p>
+                <p><strong>Developer:</strong> Tafsirul Talukder</p>
+                <p><strong>Version:</strong> 1.0.0</p>
+                <p><strong>Last Updated:</strong> November 2025</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Action Button - Back to Top -->
+    <button class="fab" id="backToTop" title="Back to top">↑</button>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const sections = document.querySelectorAll('.section');
+        
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            
+            sections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                if (text.includes(query) || query === '') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 200;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Highlight search terms
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            
+            // Remove previous highlights
+            document.querySelectorAll('.highlight').forEach(el => {
+                const parent = el.parentNode;
+                parent.replaceChild(document.createTextNode(el.textContent), el);
+                parent.normalize();
+            });
+            
+            if (query.length > 2) {
+                // Add new highlights
+                sections.forEach(section => {
+                    highlightText(section, query);
+                });
+            }
+        });
+
+        function highlightText(element, query) {
+            const walker = document.createTreeWalker(
+                element,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+            
+            const nodesToHighlight = [];
+            let node;
+            
+            while (node = walker.nextNode()) {
+                if (node.nodeValue.toLowerCase().includes(query)) {
+                    nodesToHighlight.push(node);
+                }
+            }
+            
+            nodesToHighlight.forEach(node => {
+                const span = document.createElement('span');
+                const text = node.nodeValue;
+                const index = text.toLowerCase().indexOf(query);
+                
+                if (index >= 0) {
+                    const before = text.substring(0, index);
+                    const match = text.substring(index, index + query.length);
+                    const after = text.substring(index + query.length);
+                    
+                    const fragment = document.createDocumentFragment();
+                    fragment.appendChild(document.createTextNode(before));
+                    
+                    const highlight = document.createElement('span');
+                    highlight.className = 'highlight';
+                    highlight.textContent = match;
+                    fragment.appendChild(highlight);
+                    
+                    fragment.appendChild(document.createTextNode(after));
+                    
+                    node.parentNode.replaceChild(fragment, node);
+                }
+            });
+        }
+
+        // Print functionality
+        function printPage() {
+            window.print();
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('📚 Algorithms Documentation loaded successfully!');
+            backToTop.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

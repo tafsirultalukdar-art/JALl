@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jagroto Assim Library - Your gateway to knowledge and imagination in Assim, Fulbaria, Mymensingh.">
+    
+    <title>Jagroto Assim Library | Home</title>
+    
+    <link rel="icon" href="images/jagroto.jpeg" type="image/x-icon">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive-utils.css">
+    <link rel="stylesheet" href="css/enhanced-responsive.css">
+    <link rel="stylesheet" href="css/global-footer.css">
+    <link rel="stylesheet" href="css/homepage-cards.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="header-logo-link">
+                <div class="header-content">
+                    <img src="images/jagroto.jpeg" alt="Jagroto Assim Library Logo" class="logo">
+                    <div class="library-title">
+                        <h1>Jagroto Assim Library</h1>
+                        <p>Assim, Fulbaria, Mymensingh</p>
+                    </div>
+                </div>
+            </a>
+            <!-- Mobile Menu Toggle Button (শুধু মোবাইলে দেখাবে) -->
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <!-- Main Navigation (ডেস্কটপে সবসময় দেখাবে, মোবাইলে মেনু ক্লিক করলে দেখাবে) -->
+            <nav class="main-nav" id="main-nav">
+                <!-- নেভিগেশন লিংকগুলো -->
+                <a href="index.html">Home</a>
+                <a href="pages/books.html">Books</a>
+                <a href="pages/events.html">Events</a>
+                <a href="pages/complain.html">Feedback</a>
+                
+                <!-- Member Menu (Only show when logged in) -->
+                <div class="member-menu" id="member-menu" style="display: none;">
+                    <div class="member-profile-trigger">
+                        <img src="images/default-avatar.svg" alt="Profile" class="member-avatar" id="member-avatar">
+                        <span class="member-name" id="header-member-name">Loading...</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="member-dropdown" id="member-dropdown">
+                        <a href="pages/member-dashboard.html" class="dropdown-item">📊 Dashboard</a>
+                        <a href="pages/account.html" class="dropdown-item">⚙️ My Account</a>
+                        <a href="#" class="dropdown-item" id="logout-btn">🚪 Logout</a>
+                    </div>
+                </div>
+                
+                <!-- Login Dropdown (Show when not logged in) -->
+                <!-- লগইন ড্রপডাউন (যখন লগইন করা নেই তখন দেখাবে) -->
+                <div class="login-dropdown" id="login-dropdown">
+                    <!-- লগইন বাটন - ক্লিক করলে ড্রপডাউন খুলবে -->
+                    <button class="cta-button" id="login-dropdown-btn">
+                        Login / Register
+                    </button>
+                    <div class="login-dropdown-menu" id="login-dropdown-menu">
+                        <a href="pages/member-login.html" class="dropdown-item">
+                            <span class="dropdown-icon">👤</span>
+                            <span class="dropdown-text">Login as Member</span>
+                        </a>
+                        <a href="pages/register.html" class="dropdown-item">
+                            <span class="dropdown-icon">📝</span>
+                            <span class="dropdown-text">Apply for Membership</span>
+                        </a>
+                        <a href="admin/index.html" class="dropdown-item">
+                            <span class="dropdown-icon">👨‍💼</span>
+                            <span class="dropdown-text">Login as Admin</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h2>Jagroto Assim Library</h2>
+                <p class="hero-subtitle">Illuminating minds with the light of knowledge</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-number" id="total-books">Loading...</div>
+                        <div class="stat-label">Books</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number" id="total-members">Loading...</div>
+                        <div class="stat-label">Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">📖</div>
+                        <div class="stat-number" id="total-borrowed">Loading...</div>
+                        <div class="stat-label">Borrowed (All Time)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container card-layout">
+            <a href="pages/books.html" class="card featured-collections">
+                <div class="card-icon">📚</div>
+                <h3 id="card1-title">Featured Collections</h3>
+                <p id="card1-text">Discover our latest arrivals and most popular books in our curated collections.</p>
+            </a>
+            <a href="pages/events.html" class="card upcoming-events">
+                <div class="card-icon">🎉</div>
+                <h3 id="card2-title">Upcoming Events</h3>
+                <p id="card2-text">Join us for exciting literary events, book discussions, and community activities.</p>
+            </a>
+            <a href="pages/check-status.html" class="card opening-hours">
+                <div class="card-icon">🔍</div>
+                <h3 id="card3-title">Check Application Status</h3>
+                <p id="card3-text">আবেদনের অবস্থা দেখুন এবং আপনার সদস্য আইডি জানুন</p>
+            </a>
+        </div>
+    </main>
+
+    <footer class="simple-footer">
+        <div class="container">
+            <div class="footer-row">
+                <div class="footer-left">
+                    <h4><a href="https://www.facebook.com/people/%E0%A6%9C%E0%A6%BE%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A4-%E0%A6%86%E0%A6%9B%E0%A6%BF%E0%A6%AE-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%B0/pfbid0VQ52kkvcoxE2ksxQvYqHN1h4JTPE7jAqLppk7WZ3vgAcATm7SfVF9yUkbBdf8z4el/?rdid=vN05f4dkZD1qFtLZ" target="_blank">Jagroto Assim Library</a></h4>
+                    <p>Founder: <a href="https://www.facebook.com/ZillurRahmanRiyad" target="_blank">Zillur Rahman Riyad</a></p>
+                </div>
+                <div class="footer-center">
+                    <a href="https://www.facebook.com/people/%E0%A6%9C%E0%A6%BE%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A4-%E0%A6%86%E0%A6%9B%E0%A6%BF%E0%A6%AE-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%A8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%B0/pfbid0VQ52kkvcoxE2ksxQvYqHN1h4JTPE7jAqLppk7WZ3vgAcATm7SfVF9yUkbBdf8z4el/?rdid=vN05f4dkZD1qFtLZ" target="_blank" class="fb-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Follow us on Facebook
+                    </a>
+                    <p class="dev-credit">Website by <a href="https://www.facebook.com/profile.php?id=61554252797400" target="_blank">Tafsirul Talukder</a></p>
+                    <p class="sponsor-credit">Sponsored by <a href="https://craftlyapp.com" target="_blank">Craftly</a></p>
+                </div>
+                <div class="footer-right">
+                    <p>© 2025 Jagroto Assim Library. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Files -->
+    <script src="js/universal-loader.js"></script> <!-- Universal functionality -->
+    <script src="js/api.js"></script> <!-- API calls -->
+    <script src="js/search.js"></script> <!-- Search functionality -->
+    <script src="js/notification-system.js"></script> <!-- Notification modal & system -->
+    <script src="js/homepage-content.js"></script> <!-- Homepage content loading -->
+    <script src="js/member-auth.js"></script> <!-- Member authentication script -->
+    <script src="js/mobile-menu.js"></script> <!-- Mobile menu functionality -->
+    
+    <!-- Login Dropdown Fix -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginBtn = document.getElementById('login-dropdown-btn');
+        const loginMenu = document.getElementById('login-dropdown-menu');
+        const loginDropdown = document.getElementById('login-dropdown');
+        
+        console.log('Login elements check:');
+        console.log('Button:', loginBtn);
+        console.log('Menu:', loginMenu);
+        console.log('Dropdown:', loginDropdown);
+        
+        if (loginBtn && loginMenu && loginDropdown) {
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                console.log('Login button clicked!');
+                
+                // Toggle classes
+                loginMenu.classList.toggle('show');
+                loginDropdown.classList.toggle('open');
+                
+                console.log('Menu has show class:', loginMenu.classList.contains('show'));
+            });
+            
+            // Close when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!loginDropdown.contains(e.target)) {
+                    loginMenu.classList.remove('show');
+                    loginDropdown.classList.remove('open');
+                }
+            });
+        } else {
+            console.error('Login dropdown elements not found!');
+        }
+    });
+    </script>
+</body>
+</html>

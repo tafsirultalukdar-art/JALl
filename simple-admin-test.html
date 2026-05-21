@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Admin Test</title>
+</head>
+<body>
+    <h1>Admin Data Test</h1>
+    
+    <h2>Pending Applications:</h2>
+    <div id="applications"></div>
+    
+    <h2>Members:</h2>
+    <div id="members"></div>
+
+    <script>
+        console.log('Starting data load test...');
+        
+        // Test applications
+        console.log('Fetching applications...');
+        fetch('/api/application/pending')
+        .then(res => {
+            console.log('Applications response status:', res.status);
+            return res.json();
+        })
+        .then(data => {
+            console.log('Applications data:', data);
+            const div = document.getElementById('applications');
+            if (data.success && data.applications) {
+                div.innerHTML = data.applications.map(app => 
+                    `<p>${app.fullName} - ${app.phoneNumber} - ${app.occupation}</p>`
+                ).join('');
+            } else {
+                div.innerHTML = 'No applications found';
+            }
+        })
+        .catch(err => {
+            console.error('Applications error:', err);
+            document.getElementById('applications').innerHTML = 'Error: ' + err.message;
+        });
+
+        // Test members
+        console.log('Fetching members...');
+        fetch('/api/admin/members/all')
+        .then(res => {
+            console.log('Members response status:', res.status);
+            return res.json();
+        })
+        .then(data => {
+            console.log('Members data:', data);
+            const div = document.getElementById('members');
+            if (data.members) {
+                div.innerHTML = data.members.map(member => 
+                    `<p>${member.fullName || member.name} - ${member.phone} - ${member.memberId}</p>`
+                ).join('');
+            } else {
+                div.innerHTML = 'No members found';
+            }
+        })
+        .catch(err => {
+            console.error('Members error:', err);
+            document.getElementById('members').innerHTML = 'Error: ' + err.message;
+        });
+    </script>
+</body>
+</html>
